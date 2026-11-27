@@ -9,9 +9,8 @@ if (!defined('ABSPATH')) {
 /**
  * The only place a product's specification rows are ever written.
  *
- * "Product Specifications for WooCommerce" (CVE-2026-11364) had an authentication-bypass
- * flaw that let an authenticated attacker -- not necessarily anyone entitled to edit that
- * specific product -- modify product data.
+ * The risk this guards against: an authorization flaw letting an authenticated user -- not
+ * necessarily anyone entitled to edit that specific product -- modify product data.
  *
  * This class closes that by construction: save_specs() is called from exactly one place
  * (HDPS_Admin's product-data-panel save handler, hooked to WooCommerce's own
@@ -41,7 +40,7 @@ class HDPS_Repository
 
     /**
      * The only write path. Refuses outright unless the current user can edit THIS specific
-     * product -- the exact capability check the vulnerable competing plugin was missing.
+     * product.
      *
      * @param int   $product_id
      * @param array $rows Each: ['label'=>?, 'value'=>?]
