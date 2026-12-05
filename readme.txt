@@ -5,7 +5,7 @@ Tags: product specifications, spec sheet, technical specifications, product deta
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires Plugins: woocommerce
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -78,6 +78,10 @@ A "Specifications" tab appears on the product page next to Description and Revie
 2. The resulting Specifications tab on the product page.
 
 == Changelog ==
+
+= 1.0.1 =
+* Declares compatibility with the WooCommerce Cart and Checkout blocks.
+* The WooCommerce > HDWebmobile page is now a card grid with one card per plugin; each card opens its own view, and the page's styles and scripts load only on that page.
 
 = 1.0.0 =
 * Initial release: per-product specifications table, saved only through WooCommerce's own product-data mechanism with an explicit per-product capability check.
